@@ -13,7 +13,7 @@ The hook runs before a tool call (`PreToolUse`). It gets the planned call as JSO
 - **Still allowed:** handing a key to a program by switch, for example `ssh -i <keyfile>` or `docker run --env-file <file>`. The program reads the file, the agent does not.
 - **Protected by default:** `.env` files, private SSH keys, `.pem`/`.key`/`.p12`/`.kdbx`, `credentials`, `secrets.yml`, `.npmrc`, `.netrc`, kube and docker configs, `.tfvars` and a few more. Templates such as `.env.example` and public keys (`.pub`) stay readable.
 
-The list sits at the top of `hooks/zugangsdaten-sperre.mjs`. Read it and adapt it. The whole file takes about ten minutes to read. Comments and messages are in German.
+The list sits at the top of `hooks/secrets-guard.mjs`. Read it and adapt it. The whole file takes about ten minutes to read.
 
 ## Install
 
@@ -28,7 +28,7 @@ The list sits at the top of `hooks/zugangsdaten-sperre.mjs`. Read it and adapt i
       {
         "matcher": "Read|Edit|Write|NotebookEdit|Grep|Bash|PowerShell",
         "hooks": [
-          { "type": "command", "command": "node /path/to/hooks/zugangsdaten-sperre.mjs" }
+          { "type": "command", "command": "node /path/to/hooks/secrets-guard.mjs" }
         ]
       }
     ]
@@ -42,7 +42,7 @@ The list sits at the top of `hooks/zugangsdaten-sperre.mjs`. Read it and adapt i
 
 This hook checks the text of a call. It protects against accidents and eagerness, not against an agent that looks for a way around it. A wildcard in a file name (`cat .e*`) or a recursive search over a whole folder gets past it. It is not a sandbox and does not replace containers or separate user rights. There are false alarms: a command that only mentions a protected file name is blocked too.
 
-On an internal error the hook lets the call through (fail open). Set `LEITPLANKEN_FAIL_CLOSED=1` to block instead.
+On an internal error the hook lets the call through (fail open). Set `GUARDRAILS_FAIL_CLOSED=1` to block instead.
 
 Tested on Windows (Node 24) and Linux (Node 20). Not tested on macOS.
 
@@ -54,7 +54,7 @@ Background article (German): <https://murphykempen.de/lab/drei-sperren-fuer-den-
 
 ## Deutsch
 
-Ein Hook für Claude Code in einer einzigen Datei: Der Agent darf Dateien mit Zugangsdaten benutzen lassen, aber nicht lesen, durchsuchen oder ändern. Node ab Version 20, keine Abhängigkeiten, 6 Tests (`npm test`). Die Liste der geschützten Dateien steht oben in `hooks/zugangsdaten-sperre.mjs`. Die Sperre prüft den Text eines Aufrufs und schützt vor Versehen, sie ist keine Sandbox.
+Ein Hook für Claude Code in einer einzigen Datei: Der Agent darf Dateien mit Zugangsdaten benutzen lassen, aber nicht lesen, durchsuchen oder ändern. Node ab Version 20, keine Abhängigkeiten, 6 Tests (`npm test`). Die Liste der geschützten Dateien steht oben in `hooks/secrets-guard.mjs`. Die Sperre prüft den Text eines Aufrufs und schützt vor Versehen, sie ist keine Sandbox.
 
 Der Hook stammt aus dem Bausatz „Leitplanken für KI-Agenten“ (kostenpflichtig): <https://murphykempen.de/werkbank/leitplanken/>
 
