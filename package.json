@@ -1,0 +1,9 @@
+{
+  "name": "claude-code-secrets-guard",
+  "version": "1.0.0",
+  "description": "A single-file Claude Code hook that blocks reading, searching and editing credential files. No dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}
