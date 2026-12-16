@@ -48,7 +48,10 @@ Tested on Windows (Node 24) and Linux (Node 20). Not tested on macOS.
 
 ## The full kit
 
-This hook is one of three from the kit "Leitplanken für KI-Agenten" (guard rails for AI agents, in German): two more hooks (no publishing without the user's approval, a brake for runaway loops), an approval queue bound to a checksum, templates, 35 tests and a 30-page handbook. It is a paid product: <https://murphykempen.de/werkbank/leitplanken/>
+This hook is one of three from the kit "Guardrails for AI Agents": two more hooks (no publishing without the user's approval, a brake for runaway loops), an approval queue bound to a checksum, templates, 35 tests and a handbook. It is a paid product.
+
+- English edition: <https://murphykempen.de/werkbank/guardrails/>
+- German edition ("Leitplanken für KI-Agenten"): <https://murphykempen.de/werkbank/leitplanken/>
 
 Background article (German): <https://murphykempen.de/lab/drei-sperren-fuer-den-ki-agenten/>
 
