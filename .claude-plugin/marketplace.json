@@ -1,0 +1,12 @@
+{
+  "name": "mk-werkbank",
+  "description": "Guard rail hooks for Claude Code",
+  "owner": { "name": "MK Werkbank" },
+  "plugins": [
+    {
+      "name": "secrets-guard",
+      "source": "./",
+      "description": "Blocks Claude Code from reading, searching or editing credential files (.env, private keys, tokens)."
+    }
+  ]
+}

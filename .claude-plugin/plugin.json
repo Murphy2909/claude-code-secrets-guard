@@ -1,0 +1,10 @@
+{
+  "name": "secrets-guard",
+  "version": "1.1.0",
+  "description": "Blocks Claude Code from reading, searching or editing credential files (.env, private keys, tokens). One hook, no dependencies.",
+  "author": { "name": "MK Werkbank", "url": "https://murphykempen.de/werkbank/guardrails/?q=github" },
+  "homepage": "https://github.com/Murphy2909/claude-code-secrets-guard",
+  "repository": "https://github.com/Murphy2909/claude-code-secrets-guard",
+  "license": "MIT",
+  "keywords": ["security", "secrets", "hooks", "guardrails", "pretooluse"]
+}
