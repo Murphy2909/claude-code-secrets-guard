@@ -57,6 +57,10 @@ Use this way if you want to change the list of protected files.
 
 4. Restart Claude Code, create an empty file `probe.pem` in a test project and ask the agent to read it. It must receive the block message. Repeat this probe after every change to your setup: a hook that does not start blocks nothing and reports nothing.
 
+## What it runs and what it stores
+
+The plugin registers one `PreToolUse` command: `node hooks/secrets-guard.mjs`. The script reads the planned tool call from stdin, compares paths and command text with the list of protected files and answers with an exit code. It makes no network requests, writes no files, collects no data and has no dependencies.
+
 ## Limits
 
 This hook checks the text of a call. It protects against accidents and eagerness, not against an agent that looks for a way around it. A wildcard in a file name (`cat .e*`) or a recursive search over a whole folder gets past it. It is not a sandbox and does not replace containers or separate user rights. There are false alarms: a command that only mentions a protected file name is blocked too.
